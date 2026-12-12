@@ -80,7 +80,7 @@ const rules = [
  ['brinner för ditt jobb','brinner för att göra någon annan rik'],
  ['brinner för jobbet','brinner för att göra någon annan rik'],
  ['söker nya utmaningar','vill slava åt en ny ägare'],
- ['ett jobb','ett löneslaveri'],['ett arbete','ett löneslaveri'],['en arbetsplats','ett kontorsläger'],['en tjänst','ett uppdrag åt ägaren'],
+ ['ett jobb','ett löneslaveri'],['ett arbete','ett löneslaveri'],['en arbetsplats','ett arbetsläger'],['en tjänst','ett uppdrag åt ägaren'],
  ['frihet under ansvar','frihet så länge du svarar i Teams'],['högt i tak','högt i tak men lågt lönetak'],['många bollar i luften','många chefers panik i samma inkorg'],
  ['högt tempo','kronisk personalbrist med positiv attityd'],['flexibla arbetstider','bojor med pushnotiser'],['flexibel arbetstid','bojor med pushnotiser'],
  ['konkurrenskraftig lön','marknadsmässiga smulor'],['individuell lönesättning','individuell bedömning av hur billigt du går att hyra'],
@@ -94,7 +94,13 @@ const rules = [
  ['projektledare','KPI-förman'],['projektledaren','KPI-förmannen'],['platschef','passerkortschef'],['avdelningschef','KPI-slavdrivare'],
  ['arbetsgivare','slavägare'],['arbetsgivaren','slavägaren'],['arbetsgivarens','slavägarens'],
  ['arbetstagare','löneslavar'],['arbetstagaren','löneslaven'],['arbetsledare','slavdrivare'],['arbetsledaren','slavdrivaren'],
- ['arbetsplatsen','kontorslägret'],['arbetsplatser','kontorsläger'],['arbetsplats','kontorsläger'],
+ ['arbetsplats','arbetsläger'],['arbetsplatsen','arbetslägret'],['arbetsplatser','arbetsläger'],['arbetsplatserna','arbetslägren'],
+ ['arbetsplatsens','arbetslägrets'],['arbetsplatsernas','arbetslägrens'],['arbetsplatsers','arbetslägers'],['arbetsplatsmöte','lägermöte'],
+ ['din arbetsplats','ditt arbetsläger'],['min arbetsplats','mitt arbetsläger'],['vår arbetsplats','vårt arbetsläger'],['er arbetsplats','ert arbetsläger'],['sin arbetsplats','sitt arbetsläger'],
+ ['en bra arbetsplats','ett bra arbetsläger'],['en modern arbetsplats','ett modernt arbetsläger'],
+ ['arbetsställe','arbetsläger'],['arbetsstället','arbetslägret'],['arbetsställen','arbetsläger'],['arbetsställena','arbetslägren'],
+ ['arbetsort','lägerort'],['arbetsorten','lägerorten'],['placeringsort','lägerort'],['stationeringsort','lägerort'],['arbetslokaler','lägerlokaler'],
+ ['kontoret','kontorslägret'],['kontor','kontorsläger'],['kontoren','kontorslägren'],['huvudkontor','huvudläger'],['huvudkontoret','huvudlägret'],['hemmakontor','arbetsläger i hemmet'],
  ['arbetsuppgifterna','ägarens att göra-lista'],['arbetsuppgifter','saker ägaren slipper göra själv'],['arbetsuppgift','beställning från ägaren'],
  ['arbetsmiljö','lägermiljö med ergonomisk stol'],['arbetsdagen','den uthyrda dagen'],['arbetsdag','uthyrd dag'],['arbetstid','tid du inte längre äger'],['arbetstider','tider då ägaren disponerar dig'],
  ['jobbannons','efterlysning av löneslavar'],['jobbannonsen','efterlysningen av löneslavar'],['jobbsökande','löneslavar mellan ägare'],
@@ -103,7 +109,7 @@ const rules = [
  ['medarbetaren','löneslaven'],['medarbetarna','löneslavarna'],['medarbetare','löneslavar'],
  ['lönen','ransonen'],['löner','ransoner'],['lön','ranson'],['löneförhandling','ett Teamsmöte om varför budgeten inte räcker'],['löneförhöjning','några kronor extra efter ett års tjat'],
  ['semester','godkänd frånvaro från kedjan'],['semestern','den godkända frånvaron från kedjan'],['övertid','kvällstid åt ägaren'],
- ['heltid','heltid åt ägaren'],['deltid','deltid åt ägaren'],['distansarbete','löneslaveri med eget elavtal'],['hybridarbete','bojor på kontoret och hemma'],
+ ['heltid','heltid åt ägaren'],['deltid','deltid åt ägaren'],['distansarbete','löneslaveri med eget elavtal'],['hybridarbete','bojor i kontorslägret och hemma'],
  ['anställer','delar ut bojor till'],['anställningen','tiden i bojor'],['anställning','tid i bojor'],
  ['anställda','löneslavar'],['anställd','löneslav'],['rekrytering','upphandling av människotimmar'],['rekryterar','köper in människotimmar'],
  ['lediga jobb','obemannade slavkontrakt'],['sök jobb','sök en ny slavägare'],
@@ -150,7 +156,7 @@ function onPage(make, pairs) {
 const rewrite = makeRewrite(rules);
 const demo = `JOBBANNONS: Projektledare på heltid
 
-Vi söker dig som brinner för ditt jobb och trivs med högt tempo. Hos oss får du flexibla arbetstider, konkurrenskraftig lön och friskvårdsbidrag. Vi är som en familj.
+Vi söker dig som brinner för ditt jobb och trivs med högt tempo. Din arbetsplats är vårt huvudkontor. Hos oss får du flexibla arbetstider, konkurrenskraftig lön och friskvårdsbidrag. Vi är som en familj.
 
 Dina arbetsuppgifter
 Du jobbar nära chefen och dina kollegor. Vi erbjuder frihet under ansvar, många bollar i luften och goda karriärmöjligheter.

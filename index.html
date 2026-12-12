@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slavspråk — för dig som brinner för att någon annan ska tjäna pengar</title>
+<style>
+:root { color-scheme: light; --paper:#f4efe3; --white:#fffcf4; --ink:#211b16; --muted:#635444; --red:#9d241a; --line:#b6a48a; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.5 Georgia,serif; }
+main { max-width:1100px; margin:auto; padding:24px clamp(16px,4vw,48px) 36px; }
+.mono,label,button,.button,summary,footer { font-family:ui-monospace,monospace; }
+.mast { border-top:4px solid var(--ink); border-bottom:1px solid var(--line); padding:10px 0; display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 20px; }
+.mast,.index,footer { font-size:.8rem; letter-spacing:.075em; text-transform:uppercase; }
+.stamp,.index { color:var(--red); font-weight:bold; }
+header { padding:22px 0 24px; }
+h1 { margin:0; font-size:clamp(3.2rem,10vw,7.5rem); line-height:.97; letter-spacing:-.075em; }
+header p { margin:12px 0 0; font-size:clamp(1.05rem,3vw,1.35rem); color:var(--muted); }
+form { margin:0; }
+.import { margin:0 0 16px; padding:12px 14px; border:1px solid var(--ink); background:var(--white); }
+.import label { display:block; font-size:.85rem; font-weight:bold; margin-bottom:6px; }
+.url-row { display:flex; flex-wrap:wrap; gap:8px; }
+.url-row input { flex:1 1 270px; min-width:0; min-height:44px; padding:8px; font:inherit; border:1px solid var(--line); background:white; }
+#import-status { margin:6px 0 0; color:var(--muted); font-size:.9rem; }
+.import.drag { outline:3px dashed var(--red); outline-offset:3px; }
+.sheet { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border:1px solid var(--ink); background:var(--white); }
+.pane { min-width:0; }
+.pane + .pane { border-left:1px solid var(--ink); }
+.pane-head { margin:0; display:flex; align-items:center; gap:12px; padding:10px 14px; min-height:46px; border-bottom:1px solid var(--line); font:700 .85rem ui-monospace,monospace; text-transform:uppercase; }
+textarea,output { display:block; width:100%; min-height:260px; margin:0; padding:14px; font:1rem/1.55 Georgia,serif; color:inherit; border:0; background:transparent; }
+textarea { resize:vertical; }
+output { max-height:430px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; }
+mark { background:#f7d8a4; color:#64211a; }
+.actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:12px 0; }
+button,.button { padding:9px 13px; font-size:.85rem; min-height:44px; cursor:pointer; color:var(--ink); border:1px solid var(--ink); background:transparent; text-decoration:none; }
+button:hover:not(:disabled),.button:hover { background:#e9dfcb; }
+.primary { color:#fff; background:var(--red); border-color:var(--red); }
+.primary:hover:not(:disabled) { background:#7d1b14; }
+button:disabled { opacity:.5; cursor:default; }
+:focus-visible { outline:3px solid #224d89; outline-offset:2px; }
+textarea:focus-visible { outline-offset:-4px; }
+#status { color:var(--muted); font-size:.9rem; min-height:1.5em; margin:0 0 14px; }
+details { border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+summary { min-height:44px; padding:11px 0; cursor:pointer; font-weight:bold; }
+.instructions { padding:0 0 15px; max-width:68ch; }
+.button { display:inline-flex; align-items:center; }
+footer { margin-top:17px; color:var(--muted); }
+@media (max-width:640px) { .sheet { grid-template-columns:1fr; } .pane + .pane { border-left:0; border-top:1px solid var(--ink); } textarea,output { min-height:205px; } }
+</style>
+</head>
+<body>
+<main>
+<div class="mast mono"><span>Avdelningen för förskönande omskrivningar</span><span class="stamp">Satir · ej HR-godkänt</span></div>
+<header><h1>Slavspråk</h1><p>För dig som brinner för att någon annan ska tjäna pengar.</p></header>
+<form class="import" id="import" novalidate>
+<label for="page-url">Länk till annonsen i Platsbanken</label>
+<div class="url-row"><input id="page-url" type="url" autocomplete="off" maxlength="4000" placeholder="https://…" aria-describedby="import-status"><button id="import-submit" class="primary" type="submit">Hämta och skriv om</button></div>
+<p id="import-status" role="status">Klistra in eller släpp en länk till en enskild annons i Platsbanken. För andra sajter kan du klistra in texten nedan.</p>
+</form>
+<form id="form">
+<div class="sheet">
+<section class="pane"><label class="pane-head" for="source"><span class="index">01</span> Originaltext</label><textarea id="source" placeholder="Klistra in en jobbannons, ett HR-mejl eller valfri text …"></textarea></section>
+<section class="pane"><h2 id="result-title" class="pane-head"><span class="index">02</span> Satirversion</h2><output id="result" aria-labelledby="result-title" aria-live="off" tabindex="0"></output></section>
+</div>
+<div class="actions"><button class="primary" type="submit">Översätt till slavspråk</button><button id="demo" type="button">Ladda exempel</button><button id="copy" type="button" disabled>Kopiera resultat</button><button id="clear" type="button">Rensa</button></div>
+<p id="status" role="status"></p>
+</form>
+<details>
+<summary>Skriv om en webbsida på plats</summary>
+<div class="instructions">
+<p>Dra länken nedan till webbläsarens bokmärkesfält. Öppna sedan originalsidan och klicka på bokmärket. Klicka igen för att återställa texten, eller ladda om sidan.</p>
+<a id="bookmark" class="button" href="#bookmark">Dra hitifrån: Slavspråk</a>
+<p>Bokmärket byter text i den öppna fliken. Det publicerar inget och skickar ingen text någonstans. Vissa webbplatser blockerar bokmärken som kör kod; använd då textfältet ovan.</p>
+</div></details>
+<footer>Satir om jobbspråk och företagskultur · Omskrivningen körs lokalt</footer>
+</main>
+<script>
+'use strict';
+const rules = [
+ ['brinner för ditt jobb','brinner för att göra någon annan rik'],
+ ['brinner för jobbet','brinner för att göra någon annan rik'],
+ ['söker nya utmaningar','vill byta bojor'],
+ ['ett jobb','ett löneslaveri'],['ett arbete','ett dagsverke'],['en arbetsplats','ett slavläger'],['en tjänst','ett ofrivilligt uppdrag'],
+ ['frihet under ansvar','frihet inom stängslet'],['högt i tak','högt stängsel'],['många bollar i luften','många bojor i luften'],
+ ['högt tempo','rask takt vid årorna'],['flexibla arbetstider','bojor med justerbar längd'],['flexibel arbetstid','bojor med justerbar längd'],
+ ['konkurrenskraftig lön','marknadsmässiga smulor'],['individuell lönesättning','individuellt uppmätta matkuponger'],
+ ['vi är som en familj','vi är som en familj, fast med närvaroplikt'],
+ ['lön enligt överenskommelse','matkuponger enligt förhör'],['tillträde enligt överenskommelse','inställelse enligt order'],
+ ['sök tjänsten','anmäl dig till dagsverket'],['sök jobbet','ansök om bojor'],['jobba hos oss','ro galären med oss'],
+ ['personligt brev','frivillig underkastelse i skrift'],['friskvårdsbidrag','underhållsbidrag för dragdjuret'],['tjänstepension','löfte om framtida frigivning'],
+ ['anställningsvillkor','villkor för underkastelse'],['anställningsavtal','bojekontrakt'],['provanställning','bojor på prov'],
+ ['tillsvidareanställning','bojor tills vidare'],['visstidsanställning','tidsbestämda bojor'],['heltidstjänst','heltid vid årorna'],
+ ['karriärmöjligheter','utsikter att byta årplats'],['karriärutveckling','avancemang längs kedjan'],
+ ['projektledare','roddarsamordnare'],['projektledaren','roddarsamordnaren'],['platschef','lägerchef'],['avdelningschef','kedjeförman'],
+ ['arbetsgivare','slavägare'],['arbetsgivaren','slavägaren'],['arbetsgivarens','slavägarens'],
+ ['arbetstagare','löneslavar'],['arbetstagaren','löneslaven'],['arbetsledare','slavdrivare'],['arbetsledaren','slavdrivaren'],
+ ['arbetsplatsen','slavlägret'],['arbetsplatser','slavläger'],['arbetsplats','slavläger'],
+ ['arbetsuppgifterna','dagsverkena'],['arbetsuppgifter','dagsverken'],['arbetsuppgift','dagsverke'],
+ ['arbetsmiljö','lägermiljö'],['arbetsdagen','dagsverket'],['arbetsdag','dagsverke'],['arbetstid','tid vid årorna'],['arbetstider','pass vid årorna'],
+ ['jobbannons','rekryteringsorder'],['jobbannonsen','rekryteringsordern'],['jobbsökande','frivilliga galärroddare'],
+ ['kollega','roddarkamrat'],['kollegor','roddarkamrater'],['kollegorna','roddarkamraterna'],
+ ['chef','slavdrivare'],['chefen','slavdrivaren'],['chefer','slavdrivare'],['cheferna','slavdrivarna'],
+ ['medarbetaren','löneslaven'],['medarbetarna','löneslavarna'],['medarbetare','löneslavar'],
+ ['lönen','ransonen'],['löner','ransoner'],['lön','ranson'],['löneförhandling','ransoneringsförhör'],['löneförhöjning','extra brödkant'],
+ ['semester','tillfällig frigång'],['semestern','den tillfälliga frigången'],['övertid','ett extrapass vid årorna'],
+ ['heltid','heltid vid årorna'],['deltid','deltid vid årorna'],['distansarbete','slaveri på distans'],
+ ['anställer','delar ut bojor till'],['anställningen','tiden i bojor'],['anställning','tid i bojor'],
+ ['anställda','löneslavar'],['anställd','löneslav'],['rekrytering','värvning till galären'],['rekryterar','värvar till galären'],
+ ['jobbet','löneslaveriet'],['jobb','löneslaveri'],['jobba','slava'],['jobbar','slavar'],['jobbade','slavade'],
+ ['arbetet','dagsverket'],['arbete','dagsverke'],['arbetar','slavar'],['arbetade','slavade'],['arbeta','slava'],
+ ['tjänsten','uppdraget vid årorna'],['tjänster','uppdrag vid årorna'],['tjänst','uppdrag vid årorna'],
+ ['praktikplats','träningsgalär'],['praktikant','roddarlärling'],['teamet','roddarlaget'],['team','roddarlag']
+];
+function makeRewrite(pairs) {
+ const map = new Map(pairs);
+ const words = [...map.keys()].sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ /g,'[^\\S\\r\\n]+'));
+ const pattern = new RegExp('(?<![\\p{L}\\p{M}\\p{N}_])(?:'+words.join('|')+')(?![\\p{L}\\p{M}\\p{N}_])','giu');
+ return function rewrite(text, onMatch) {
+  return text.replace(pattern,(match, offset)=>{
+   const lower = match.toLowerCase();
+   let value = map.get(lower.replace(/[^\S\r\n]+/g,' '));
+   if (match !== lower && match === match.toUpperCase()) value = value.toUpperCase();
+   else if (match[0] !== lower[0]) value = value[0].toUpperCase()+value.slice(1);
+   if (onMatch) onMatch(offset,match,value);
+   return value;
+  });
+ };
+}
+function onPage(make, pairs) {
+ const key = Symbol.for('slavsprak.bookmark.v1');
+ if (window[key]) {
+  for (const [node, original, changed] of window[key]) if (node.data === changed) node.data = original;
+  delete window[key];
+  return;
+ }
+ const rewrite = make(pairs), changes = [];
+ const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+ for (let node; (node = walker.nextNode());) {
+  const parent = node.parentElement;
+  if (!parent || !node.data.trim() || parent.isContentEditable || parent.closest('script,style,noscript,textarea,input,select,template,code,pre,svg,[hidden]')) continue;
+  const original = node.data, changed = rewrite(original);
+  if (original !== changed) { node.data = changed; changes.push([node,original,changed]); }
+ }
+ if (changes.length) window[key] = changes;
+ else alert('Slavspråk hittade inga jobbord på den här sidan.');
+}
+const rewrite = makeRewrite(rules);
+const demo = `JOBBANNONS: Projektledare på heltid
+
+Vi söker dig som brinner för ditt jobb och trivs med högt tempo. Hos oss får du flexibla arbetstider, konkurrenskraftig lön och friskvårdsbidrag. Vi är som en familj.
+
+Dina arbetsuppgifter
+Du jobbar nära chefen och dina kollegor. Vi erbjuder frihet under ansvar, många bollar i luften och goda karriärmöjligheter.
+
+Sök tjänsten med CV och personligt brev. Tillträde enligt överenskommelse.`;
+const $ = id => document.getElementById(id);
+const source = $('source'), output = $('result'), status = $('status'), copy = $('copy');
+function render() {
+ const text = source.value, fragment = document.createDocumentFragment();
+ let cursor = 0, count = 0;
+ rewrite(text,(offset,match,value)=>{
+  const mark = document.createElement('mark');
+  mark.textContent = value;
+  mark.title = 'Original: '+match;
+  fragment.append(text.slice(cursor,offset),mark);
+  cursor = offset + match.length;
+  count++;
+ });
+ fragment.append(text.slice(cursor));
+ output.replaceChildren(fragment);
+ copy.disabled = !text.trim();
+ status.textContent = !text.trim() ? 'Klistra in text eller ladda exemplet.' : count ? `${count} ${count === 1 ? 'ord eller fras utbytt' : 'ord eller fraser utbytta'}.` : 'Inga kända jobbord hittades. Texten är oförändrad.';
+}
+$('form').addEventListener('submit',e=>{ e.preventDefault(); render(); });
+source.addEventListener('input',()=>{ output.replaceChildren(); copy.disabled=true; status.textContent='Texten har ändrats. Klicka på Översätt till slavspråk.'; });
+$('demo').addEventListener('click',()=>{ source.value=demo; render(); });
+$('clear').addEventListener('click',()=>{ source.value=''; render(); source.focus(); });
+copy.addEventListener('click',async()=>{
+ try { await navigator.clipboard.writeText(output.textContent); status.textContent='Satirversionen är kopierad.'; }
+ catch { const sel=window.getSelection(), range=document.createRange(); range.selectNodeContents(output); sel.removeAllRanges(); sel.addRange(range); status.textContent='Texten är markerad. Kopiera med Ctrl+C eller ⌘C.'; }
+});
+const bookmark = $('bookmark');
+bookmark.href = 'javascript:'+encodeURIComponent('('+onPage.toString()+')('+makeRewrite.toString()+','+JSON.stringify(rules)+');void 0');
+bookmark.addEventListener('click',e=>{ e.preventDefault(); alert('Dra länken till bokmärkesfältet. Klicka sedan på bokmärket när du är på sidan som ska skrivas om.'); });
+source.value=demo;
+render();
+
+const importForm = $('import'), urlInput = $('page-url');
+const importButton = $('import-submit'), importStatus = $('import-status');
+importForm.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if (importButton.disabled) return;
+ let url = urlInput.value.trim();
+ if (!/^[\w+.-]+:\/\//.test(url) && /^[^\s/]+\.[^\s/]+/.test(url)) url = 'https://'+url;
+ try {
+  if (!/^https?:\/\//i.test(url) || !new URL(url).hostname || url.length>4000) throw Error();
+ } catch { importStatus.textContent='Klistra in en giltig webbadress som börjar med https:// eller http://.'; urlInput.focus(); return; }
+ importButton.disabled=true;
+ importStatus.textContent='Hämtar webbsidans text …';
+ try {
+  const target = new URL(url);
+  const allowed = ['arbetsformedlingen.se','www.arbetsformedlingen.se'].includes(target.hostname);
+  const id = allowed && !target.port && !target.username && !target.password && /^\/platsbanken\/annonser\/(\d{1,15})\/?$/.exec(target.pathname)?.[1];
+  if (!id) { importStatus.textContent='Länkrutan stödjer enskilda annonser i Platsbanken. Klistra in annonstexten direkt för andra sajter.'; return; }
+  const res = await fetch('https://jobsearch.api.jobtechdev.se/ad/'+id,{headers:{Accept:'application/json'},redirect:'error',credentials:'omit',signal:AbortSignal.timeout(10000)});
+  if (res.status===404 || res.status===410) { importStatus.textContent='Annonsen hittades inte. Den kan ha avpublicerats.'; return; }
+  if (!res.ok) throw Error('API-fel');
+  const ad = await res.json();
+  const text = [ad.headline, ad.description?.text].filter(x=>typeof x==='string').join('\n\n').trim();
+  if (!text) { importStatus.textContent='Annonsen saknar läsbar text.'; return; }
+  const data = {text:text.slice(0,60000),truncated:text.length>60000};
+  source.value=data.text;
+  render();
+  importStatus.textContent=data.truncated ? 'Texten hämtades men kortades av. Den första delen har skrivits om.' : 'Webbsidans text är hämtad och omskriven.';
+ } catch { importStatus.textContent='Hämtningen gick inte igenom. Försök igen eller klistra in texten direkt.'; }
+ finally { importButton.disabled=false; }
+});
+importForm.addEventListener('dragover',e=>{ e.preventDefault(); importForm.classList.add('drag'); });
+importForm.addEventListener('dragleave',e=>{ if (!importForm.contains(e.relatedTarget)) importForm.classList.remove('drag'); });
+importForm.addEventListener('drop',e=>{
+ e.preventDefault(); importForm.classList.remove('drag');
+ const drop = e.dataTransfer;
+ urlInput.value=drop.getData('text/uri-list').split(/\r?\n/).find(x=>x && !x.startsWith('#')) || drop.getData('text/plain');
+ importForm.requestSubmit();
+});
+</script>
+</body>
+</html>
